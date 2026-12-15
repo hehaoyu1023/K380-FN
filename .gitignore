@@ -1,0 +1,8 @@
+.DS_Store
+*.o
+k380
+K380Menu.app/
+K380Menu-*.zip
+light.png
+dark.png
+permission.png
