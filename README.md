@@ -74,4 +74,4 @@ GUI 使用 Swift、AppKit 和 IOKit；HID 报告及设备信息查询实现位�
 
 ## 致谢
 
-命令行配置工具基于早期 Logitech K480、K810 键盘配置工具及 hidapi 项目中的相关工作。详见源文件中的版权与许可证说明。
+本项目参考了 [faust93/k380-macos](https://github.com/faust93/k380-macos) 的 K380 顶排按键模式切换工具，以及早期 Logitech K480、K810 键盘配置工具和 hidapi 项目中的相关工作。详见源文件中的版权与许可证说明。
