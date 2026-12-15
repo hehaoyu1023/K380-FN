@@ -68,30 +68,6 @@ xattr -dr com.apple.quarantine "/实际路径/K380Menu.app"
 
 然后重新打开应用。该命令会移除该应用包上的下载隔离标记；仅对你信任来源的应用执行。
 
-## 发布到 GitHub
-
-1. 在 GitHub 创建一个空仓库，然后在项目目录初始化 Git 并提交源码：
-
-   ```sh
-   git init
-   git add .
-   git commit -m "Initial K380 macOS app"
-   git branch -M main
-   git remote add origin https://github.com/你的用户名/你的仓库名.git
-   git push -u origin main
-   ```
-
-2. 推送版本标签后，GitHub Actions 会自动构建并创建 Release，附上 Intel 与 Apple Silicon 两个 ZIP：
-
-   ```sh
-   git tag v1.0.0
-   git push origin v1.0.0
-   ```
-
-也可以在 GitHub 仓库的 **Releases → Draft a new release** 页面填写标签和版本说明。分发给其他用户时，建议使用 Developer ID 签名并公证；ad-hoc 签名的构建适合测试，下载后可能需要用户在“隐私与安全性”中手动允许。
-
-发布给其他用户时，建议使用有效的 Apple Developer ID 对应用进行签名，并按需要进行公证。仓库构建脚本生成的临时签名适合本地构建和使用，不等同于面向分发的开发者签名。
-
 ## 实现说明
 
 GUI 使用 Swift、AppKit 和 IOKit；HID 报告及设备信息查询实现位于 `k380_hid.c`。命令行工具基于 hidapi 与 IOKit。hidapi 在 macOS 上的设备路径枚举曾存在已知问题，仓库提供了对应补丁：[`0001-Mac-use-IORegistryEntryGetRegistryEntryID-to-resolve.patch`](0001-Mac-use-IORegistryEntryGetRegistryEntryID-to-resolve.patch)。
